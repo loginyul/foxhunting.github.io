@@ -29,7 +29,7 @@ const translations = {
     "font": "Лицензия шрифта",
     "pageTitle": "Охота на лис — играть в браузере",
     "description": "Логическая головоломка «Охота на лис»: ищите спрятавшихся лис по числовым подсказкам. Играйте бесплатно прямо в браузере.",
-    "coverAlt": "Лисы на клетчатом поле, числовые подсказки и лучи",
+    "coverAlt": "Иконка «Охоты на лис»: лиса с цифрой 2 на поле из цветных клеток",
     "screenshotAlt": "Игровой экран «Охоты на лис» с числовыми подсказками и панелью управления",
     "before": "Перед началом"
   },
@@ -62,7 +62,7 @@ const translations = {
     "font": "Лиценца фонта",
     "pageTitle": "Лов на лисице — играј у прегледачу",
     "description": "Логичка слагалица „Лов на лисице”: пронађите скривене лисице уз помоћ бројчаних трагова. Играјте бесплатно у прегледачу.",
-    "coverAlt": "Лисице на табли, бројчани трагови и зраци",
+    "coverAlt": "Икона игре „Лов на лисице”: лисица са бројем 2 на табли са обојеним пољима",
     "screenshotAlt": "Екран игре „Лов на лисице” са бројчаним траговима и контролама",
     "before": "Пре почетка"
   },
@@ -95,7 +95,7 @@ const translations = {
     "font": "Font licence",
     "pageTitle": "Fox Hunting — play in your browser",
     "description": "Fox Hunting: a logic puzzle about finding hidden foxes using number clues. Play free in your browser.",
-    "coverAlt": "Foxes on a grid with number clues and rays",
+    "coverAlt": "Fox Hunting icon: a fox holding the number 2 on a grid of colourful cells",
     "screenshotAlt": "Fox Hunting gameplay with number clues and controls",
     "before": "Before you play"
   }
