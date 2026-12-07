@@ -1,6 +1,10 @@
 "use strict";
 const translations = {
   "ru": {
+    "authorName": "Юлия Логинова",
+    "navHome": "Визитка автора",
+    "navGame": "Охота на лис",
+    "navSign": "Простор без дыма",
     "skip": "К содержимому",
     "allProjects": "Все проекты автора",
     "eyebrow": "ЛОГИЧЕСКАЯ ГОЛОВОЛОМКА",
@@ -30,6 +34,10 @@ const translations = {
     "before": "Перед началом"
   },
   "sr": {
+    "authorName": "Јулија Логинова",
+    "navHome": "О ауторки",
+    "navGame": "Лов на лисице",
+    "navSign": "Простор без дима",
     "skip": "Пређи на садржај",
     "allProjects": "Сви пројекти ауторке",
     "eyebrow": "ЛОГИЧКА СЛАГАЛИЦА",
@@ -59,6 +67,10 @@ const translations = {
     "before": "Пре почетка"
   },
   "en": {
+    "authorName": "Yuliya Loginova",
+    "navHome": "Creator’s website",
+    "navGame": "Fox Hunting",
+    "navSign": "Smoke-Free Space",
     "skip": "Skip to content",
     "allProjects": "All projects by the creator",
     "eyebrow": "A LOGIC PUZZLE",
@@ -124,3 +136,20 @@ function initialLanguage() {
 document.querySelectorAll('[data-lang]').forEach(button => { button.addEventListener('click', () => setLanguage(button.dataset.lang)); });
 window.addEventListener('pageshow', () => setLanguage(initialLanguage(), false));
 setLanguage(initialLanguage(), false);
+
+const authorProjects = document.querySelector('.author-projects');
+if (authorProjects) {
+document.addEventListener('click', event => {
+  if (!authorProjects.contains(event.target)) authorProjects.open = false;
+});
+authorProjects.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && authorProjects.open) {
+    authorProjects.open = false;
+    authorProjects.querySelector('summary').focus();
+  }
+});
+authorProjects.addEventListener('focusout', event => {
+  if (event.relatedTarget && !authorProjects.contains(event.relatedTarget)) authorProjects.open = false;
+});
+
+}
