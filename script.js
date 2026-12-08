@@ -1,6 +1,22 @@
 "use strict";
 const translations = {
   "ru": {
+    "galleryTitle": "Игра на компьютере",
+    "galleryNote": "Скриншоты версии для Windows. Интерфейс на английском языке.",
+    "galleryRole": "карусель",
+    "galleryChoices": "Выбрать скриншот",
+    "galleryPrevious": "Назад",
+    "galleryNext": "Далее",
+    "galleryStatus": "Скриншот {current} из {total}",
+    "galleryOpen": "Открыть скриншот в полном размере",
+    "shotTactics": "Подсказки и зеркала",
+    "shotForest": "Большое поле",
+    "shotLevels": "Выбор уровней",
+    "shotMenu": "Главное меню",
+    "altTactics": "Версия для Windows: игровое поле с числовыми подсказками, лучами и зеркалами; справа — управление.",
+    "altForest": "Версия для Windows: большое игровое поле с числовыми подсказками и найденными лисами.",
+    "altLevels": "Версия для Windows: выбор уровней в разделах Starter, Advanced и Expert.",
+    "altMenu": "Главное меню версии для Windows с лисой, выбором уровней и быстрой игрой.",
     "authorName": "Юлия Логинова",
     "navHome": "Визитка автора",
     "navGame": "Охота на лис",
@@ -34,6 +50,22 @@ const translations = {
     "before": "Перед началом"
   },
   "sr": {
+    "galleryTitle": "Игра на рачунару",
+    "galleryNote": "Снимци екрана верзије за Windows. Интерфејс је на енглеском језику.",
+    "galleryRole": "карусел",
+    "galleryChoices": "Изаберите снимак екрана",
+    "galleryPrevious": "Претходно",
+    "galleryNext": "Следеће",
+    "galleryStatus": "Снимак {current} од {total}",
+    "galleryOpen": "Отвори снимак екрана у пуној величини",
+    "shotTactics": "Трагови и огледала",
+    "shotForest": "Велика табла",
+    "shotLevels": "Избор нивоа",
+    "shotMenu": "Главни мени",
+    "altTactics": "Верзија за Windows: табла са бројчаним траговима, зрацима и огледалима; контроле су десно.",
+    "altForest": "Верзија за Windows: велика табла са бројчаним траговима и пронађеним лисицама.",
+    "altLevels": "Верзија за Windows: избор нивоа у одељцима Starter, Advanced и Expert.",
+    "altMenu": "Главни мени верзије за Windows са лисицом, избором нивоа и брзом игром.",
     "authorName": "Јулија Логинова",
     "navHome": "О ауторки",
     "navGame": "Лов на лисице",
@@ -67,6 +99,22 @@ const translations = {
     "before": "Пре почетка"
   },
   "en": {
+    "galleryTitle": "On your computer",
+    "galleryNote": "Screenshots from the Windows version. The interface is in English.",
+    "galleryRole": "carousel",
+    "galleryChoices": "Choose a screenshot",
+    "galleryPrevious": "Previous",
+    "galleryNext": "Next",
+    "galleryStatus": "Screenshot {current} of {total}",
+    "galleryOpen": "Open screenshot at full size",
+    "shotTactics": "Clues and mirrors",
+    "shotForest": "A larger board",
+    "shotLevels": "Level selection",
+    "shotMenu": "Main menu",
+    "altTactics": "Windows version: a board with number clues, rays and mirrors, with game controls on the right.",
+    "altForest": "Windows version: a large board with number clues and foxes already found.",
+    "altLevels": "Windows version: level selection in the Starter, Advanced and Expert sections.",
+    "altMenu": "Windows main menu with the fox, level selection and quick play.",
     "authorName": "Yuliya Loginova",
     "navHome": "Creator’s website",
     "navGame": "Fox Hunting",
@@ -101,6 +149,37 @@ const translations = {
   }
 };
 
+
+let galleryIndex = 0;
+const gallery = document.querySelector('.game-gallery');
+const gallerySlides = [...document.querySelectorAll('[data-gallery-slide]')];
+const galleryChoices = [...document.querySelectorAll('[data-gallery-index]')];
+function updateGalleryStatus() {
+  if (!gallery) return;
+  const key = document.documentElement.lang === 'sr-Cyrl' ? 'sr' : document.documentElement.lang;
+  gallery.querySelector('.gallery-status').textContent = translations[key].galleryStatus
+    .replace('{current}', String(galleryIndex + 1)).replace('{total}', String(gallerySlides.length));
+}
+function showGallery(index) {
+  galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
+  gallerySlides.forEach((slide, i) => { slide.hidden = i !== galleryIndex; });
+  galleryChoices.forEach((button, i) => { button.setAttribute('aria-pressed', String(i === galleryIndex)); });
+  updateGalleryStatus();
+}
+if (gallery) {
+  galleryChoices.forEach(button => button.addEventListener('click', () => showGallery(Number(button.dataset.galleryIndex))));
+  document.getElementById('gallery-previous').addEventListener('click', () => showGallery(galleryIndex - 1));
+  document.getElementById('gallery-next').addEventListener('click', () => showGallery(galleryIndex + 1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showGallery(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  document.querySelectorAll('.gallery-controls').forEach(control => { control.hidden = false; });
+  showGallery(0);
+}
+
 const htmlKeys = new Set(["title", "lead", "load", "howTitle", "inputNote", "saveNote"]);
 const supported = language => Object.hasOwn(translations, language);
 function setLanguage(language, updateUrl = true) {
@@ -119,6 +198,8 @@ function setLanguage(language, updateUrl = true) {
   document.querySelectorAll('[data-i18n-alt]').forEach(element => { element.alt = text[element.dataset.i18nAlt]; });
   document.querySelectorAll('[data-i18n-label]').forEach(element => { element.setAttribute('aria-label', text[element.dataset.i18nLabel]); });
   document.querySelectorAll('[data-lang]').forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.lang === key)); });
+  document.querySelectorAll('[data-i18n-roledescription]').forEach(element => { element.setAttribute('aria-roledescription', text[element.dataset.i18nRoledescription]); });
+  updateGalleryStatus();
   document.querySelectorAll('[data-project-link]').forEach(link => {
     const url = new URL(link.href); url.searchParams.set('lang', key); link.href = url.href;
   });
